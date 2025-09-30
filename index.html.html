@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaha Dekho - Online Shopping</title>
+    
+    <!-- Load Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Import the Inter font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Smooth background/text color transitions for theme change */
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* Custom CSS for the slow banner animation */
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite;
+        }
+        @keyframes bounce-slow {
+            0%, 100% {
+                transform: translateY(-5%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+        
+        /* Ensure the main container respects dark mode styles */
+        .light .main-bg {
+            background-color: #f3f4f6; /* light-gray-100 */
+        }
+        .dark .main-bg {
+            background-color: #030712; /* dark-gray-950 */
+        }
+        
+    </style>
+</head>
+<body class="text-gray-900 dark:text-gray-100 transition-colors duration-500">
+
+    <div class="main-bg min-h-screen">
+        
+        <!-- Header (Navbar) -->
+        <header class="sticky top-0 z-50 shadow-lg bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm transition-colors duration-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-3xl font-extrabold tracking-tight text-orange-600 dark:text-orange-400">
+                        Yaha Dekho
+                    </h1>
+                </div>
+
+                <!-- Search Bar (Responsive: full width on mobile, centered on desktop) -->
+                <div class="flex-grow order-3 sm:order-2 w-full sm:w-auto min-w-0 sm:max-w-xl">
+                    <input
+                        type="search"
+                        placeholder="Search for products, brands, and more..."
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:text-white transition duration-200 shadow-inner"
+                    />
+                </div>
+
+                <!-- Auth and Theme Toggle Buttons -->
+                <div class="flex items-center space-x-3 order-2 sm:order-3">
+                    <!-- Auth Buttons -->
+                    <button
+                        onclick="openLoginModal()"
+                        class="px-3 py-1.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-full transition duration-300 transform hover:scale-105 shadow-md"
+                    >
+                        Login
+                    </button>
+                    <button
+                        onclick="openRegisterModal()"
+                        class="hidden sm:inline-block px-3 py-1.5 text-sm font-semibold text-blue-600 dark:text-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 border border-blue-600 dark:border-gray-700 hover:bg-blue-50 dark:hover:text-white rounded-full transition duration-300 transform hover:scale-105 shadow-md"
+                    >
+                        Register
+                    </button>
+
+                    <!-- Day/Night Mode Toggle -->
+                    <button
+                        id="theme-toggle"
+                        aria-label="Toggle dark mode"
+                        class="p-2 ml-2 rounded-full text-xl text-yellow-500 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-300 transform hover:rotate-12 shadow-inner"
+                    >
+                        🌙
+                    </button>
+                </div>
+            </div>
+
+            <!-- Secondary Nav Links (Responsive scrollable category bar) -->
+            <div class="bg-orange-500 dark:bg-orange-700 shadow-inner">
+                <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-6 overflow-x-auto text-white">
+                    <a href="#electronics-section-link" class="py-2.5 whitespace-nowrap text-sm font-medium hover:text-white/80 transition duration-150 border-b-2 border-transparent hover:border-white">Electronics</a>
+                    <a href="#fashion-section-link" class="py-2.5 whitespace-nowrap text-sm font-medium hover:text-white/80 transition duration-150 border-b-2 border-transparent hover:border-white">Fashion</a>
+                    <a href="#home-kitchen-section-link" class="py-2.5 whitespace-nowrap text-sm font-medium hover:text-white/80 transition duration-150 border-b-2 border-transparent hover:border-white">Home & Kitchen</a>
+                    <a href="#groceries-section-link" class="py-2.5 whitespace-nowrap text-sm font-medium hover:text-white/80 transition duration-150 border-b-2 border-transparent hover:border-white">Groceries</a>
+                    <a href="#deals" class="py-2.5 whitespace-nowrap text-sm font-medium hover:text-white/80 transition duration-150 border-b-2 border-transparent hover:border-white font-bold text-yellow-300">⚡ Deals of the Day</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto">
+            
+            <!-- Hero Section (Banner) - Enhanced with Sell Offer Visual -->
+            <section class="p-4 sm:p-8 md:p-12">
+                <div class="bg-blue-100 dark:bg-blue-900 rounded-xl shadow-2xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-500 border-t-8 border-blue-500 dark:border-blue-400">
+                    
+                    <!-- Text Content -->
+                    <div class="flex-1 text-center md:text-left">
+                        <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-gray-50 mb-4">
+                            Grand Festive Sale Is Live!
+                        </h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                            Enjoy massive savings: Get up to 70% off on all categories. Limited stock!
+                        </p>
+                        <button class="px-8 py-3 text-lg font-semibold text-white bg-orange-500 rounded-full shadow-lg hover:bg-orange-600 transition duration-300 transform hover:scale-105 active:scale-95 animate-bounce-slow">
+                            Shop Now!
+                        </button>
+                    </div>
+
+                    <!-- Animated Hero/Offer Visual (Man standing and selling concept) -->
+                    <div class="flex-shrink-0 w-32 h-32 md:w-48 md:h-48 relative overflow-hidden transform hover:scale-105 transition-transform duration-500">
+                        <img 
+                            src="https://placehold.co/400x400/22c55e/fff?text=SALES+HERO" 
+                            alt="Sales Hero presenting products" 
+                            class="w-full h-full object-cover rounded-full border-4 border-yellow-500 shadow-2xl animate-pulse"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/22c55e/fff?text=SALE+HERO'"
+                        >
+                        <!-- Speech bubble style element -->
+                        <span class="absolute -top-2 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg transform rotate-3 origin-bottom-right transition-all duration-300 hover:rotate-0">
+                            70% OFF!
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Product Grid (Bestsellers) -->
+            <section class="py-8 px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-8 border-b-4 border-orange-500 dark:border-orange-400 inline-block pb-1">
+                    Bestsellers
+                </h2>
+                
+                <!-- Responsive Grid Layout: 2 columns mobile, 3 tablet, 4 desktop, 5 large desktop -->
+                <div id="product-list" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-6">
+                    <!-- Product Cards will be injected here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- New Category Sections Containers -->
+            <section id="electronics-section" class="py-8 px-4 sm:px-6 lg:px-8"></section>
+            <section id="fashion-section" class="py-8 px-4 sm:px-6 lg:px-8"></section>
+            <section id="home-kitchen-section" class="py-8 px-4 sm:px-6 lg:px-8"></section>
+            <section id="groceries-section" class="py-8 px-4 sm:px-6 lg:px-8"></section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-800 dark:bg-gray-900 text-white mt-12 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2024 Yaha Dekho | The best online shopping experience. </p>
+                <div class="mt-2 space-x-4">
+                    <a href="#" class="hover:text-orange-400 transition duration-200">About Us</a>
+                    <a href="#" class="hover:text-orange-400 transition duration-200">Contact</a>
+                    <a href="#" class="hover:text-orange-400 transition duration-200">Help Center</a>
+                </div>
+            </div>
+        </footer>
+        
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 dark:bg-opacity-80 flex items-center justify-center z-[9999] hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-md transform transition-all duration-300 scale-95 relative">
+            <h3 class="text-3xl font-bold text-orange-600 dark:text-orange-400 mb-6 border-b pb-2">Login to Yaha Dekho</h3>
+            <form onsubmit="event.preventDefault(); console.log('Login attempt'); closeLoginModal()">
+                <div class="mb-4">
+                    <label for="login-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                    <input type="email" id="login-email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200">
+                </div>
+                <div class="mb-6">
+                    <label for="login-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                    <input type="password" id="login-password" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200">
+                </div>
+                <button type="submit" class="w-full py-2 font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] shadow-lg">
+                    Log In
+                </button>
+                <p class="text-center text-sm mt-4 text-gray-500 dark:text-gray-400">
+                    Don't have an account? 
+                    <a href="#" onclick="closeLoginModal(); openRegisterModal(); return false;" class="text-blue-600 dark:text-blue-400 hover:underline font-medium transition duration-200">Register here</a>
+                </p>
+            </form>
+            <button onclick="closeLoginModal()" class="absolute top-3 right-3 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-2xl transition duration-200">
+                &times;
+            </button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 dark:bg-opacity-80 flex items-center justify-center z-[9999] hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-md transform transition-all duration-300 scale-95 relative">
+            <h3 class="text-3xl font-bold text-orange-600 dark:text-orange-400 mb-6 border-b pb-2">Join Yaha Dekho</h3>
+            <form onsubmit="event.preventDefault(); console.log('Registration attempt'); closeRegisterModal()">
+                <div class="mb-4">
+                    <label for="register-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
+                    <input type="text" id="register-name" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200">
+                </div>
+                <div class="mb-4">
+                    <label for="register-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                    <input type="email" id="register-email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200">
+                </div>
+                <div class="mb-6">
+                    <label for="register-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                    <input type="password" id="register-password" required minlength="6" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200">
+                </div>
+                <button type="submit" class="w-full py-2 font-semibold text-white bg-green-600 rounded-lg hover:bg-green-700 transition duration-300 transform hover:scale-[1.01] shadow-lg">
+                    Register Account
+                </button>
+                <p class="text-center text-sm mt-4 text-gray-500 dark:text-gray-400">
+                    Already have an account? 
+                    <a href="#" onclick="closeRegisterModal(); openLoginModal(); return false;" class="text-blue-600 dark:text-blue-400 hover:underline font-medium transition duration-200">Login here</a>
+                </p>
+            </form>
+            <button onclick="closeRegisterModal()" class="absolute top-3 right-3 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-2xl transition duration-200">
+                &times;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mock product data (as a stand-in for an API call)
+        const mockProducts = [
+            { id: 1, name: 'Wireless Noise-Cancelling Headphones', price: 149.99, image: 'https://placehold.co/400x300/a3e635/1c1917?text=Headphones', category: 'Electronics' },
+            { id: 2, name: 'Ultra-Soft Cotton T-Shirt (Blue)', price: 29.99, image: 'https://placehold.co/400x300/38bdf8/030712?text=T-Shirt', category: 'Apparel' },
+            { id: 3, name: 'Ergonomic Office Chair', price: 299.00, image: 'https://placehold.co/400x300/fcd34d/333?text=Chair', category: 'Home+Office' },
+            { id: 4, name: '4K Smart LED TV 55"', price: 599.50, image: 'https://placehold.co/400x300/f87171/fff?text=4K+TV', category: 'Electronics' },
+            { id: 5, name: 'Stainless Steel Water Bottle', price: 19.95, image: 'https://placehold.co/400x300/94a3b8/fff?text=Bottle', category: 'Home+Office' }, // Changed to Home+Office/Kitchen
+            { id: 6, name: 'Advanced Smartwatch Pro', price: 199.99, image: 'https://placehold.co/400x300/60a5fa/fff?text=Smartwatch', category: 'Electronics' }, 
+            { id: 7, name: 'Stylish Denim Jacket', price: 1200.00, image: 'https://placehold.co/400x300/5eead4/000?text=Jacket', category: 'Apparel' }, 
+            { id: 8, name: 'Portable Bluetooth Speaker', price: 75.00, image: 'https://placehold.co/400x300/c084fc/fff?text=Speaker', category: 'Electronics' },
+            { id: 9, name: 'Vintage Leather Handbag', price: 85.00, image: 'https://placehold.co/400x300/f9a8d4/fff?text=Handbag', category: 'Apparel' },
+            { id: 10, name: 'Gaming Mouse Pad XXL', price: 15.00, image: 'https://placehold.co/400x300/6ee7b7/000?text=Mousepad', category: 'Home+Office' }, 
+            { id: 11, name: 'Organic Red Apples (1kg)', price: 79.00, image: 'https://placehold.co/400x300/7c0a02/fff?text=Apples', category: 'Groceries' }, 
+            { id: 12, name: 'Premium Instant Coffee', price: 199.00, image: 'https://placehold.co/400x300/4a2c2a/fff?text=Coffee', category: 'Groceries' }, 
+            { id: 13, name: 'Winter Wool Sweater', price: 899.00, image: 'https://placehold.co/400x300/ef4444/fff?text=Sweater', category: 'Apparel' }, 
+            { id: 14, name: 'Fast Charging Power Bank', price: 499.00, image: 'https://placehold.co/400x300/f97316/fff?text=Charger', category: 'Electronics' }, 
+        ];
+
+        // --- Day/Night Mode Logic ---
+        const htmlElement = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+
+        const initializeTheme = () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                htmlElement.classList.add('dark');
+                themeToggle.innerHTML = '☀️'; // Sun icon for dark mode
+            } else {
+                htmlElement.classList.remove('dark');
+                themeToggle.innerHTML = '🌙'; // Moon icon for light mode
+            }
+        };
+
+        const toggleTheme = () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '🌙';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '☀️';
+            }
+        };
+
+        themeToggle.addEventListener('click', toggleTheme);
+        window.onload = initializeTheme;
+
+        // --- Modal Logic (Login/Register Forms) ---
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+
+        const openModal = (modal) => {
+            modal.classList.remove('hidden');
+            // Give browser time to recognize 'display: flex' before starting opacity/scale transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        };
+
+        const closeModal = (modal) => {
+            modal.querySelector('div').classList.add('scale-95');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Wait for transition to finish
+        };
+
+        const openLoginModal = () => openModal(loginModal);
+        const closeLoginModal = () => closeModal(loginModal);
+        
+        const openRegisterModal = () => openModal(registerModal);
+        const closeRegisterModal = () => closeModal(registerModal);
+        
+        // --- Product Rendering Logic ---
+
+        // Function to create the HTML for a single product card
+        const createProductCard = (product) => {
+            // Currency is in ₹ (Rupees)
+            return `
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-1 overflow-hidden group border border-gray-100 dark:border-gray-700 cursor-pointer">
+                    <!-- Product Image -->
+                    <div class="relative overflow-hidden">
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            class="w-full h-48 object-cover transition duration-500 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x300/ccc/333?text=Yaha+Dekho'"
+                        />
+                        <!-- Animated Sale Tag -->
+                        <span class="absolute top-2 right-2 px-3 py-1 text-xs font-bold text-white bg-red-500 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-pulse">
+                            HOT DEAL
+                        </span>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="p-4 flex flex-col justify-between h-36">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 truncate mb-1" title="${product.name}">
+                            ${product.name}
+                        </h3>
+                        <p class="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-2">
+                            ₹${product.price.toFixed(2)}
+                        </p>
+                        <button
+                            class="w-full py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 active:scale-95"
+                            onclick="console.log('Added ${product.name} to cart')"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Function to render all products (for Bestsellers section, which shows all mock data)
+        const renderProducts = () => {
+            const productListElement = document.getElementById('product-list');
+            if (productListElement) {
+                // For Bestsellers, we show a subset or all products
+                productListElement.innerHTML = mockProducts.slice(0, 10).map(createProductCard).join('');
+            }
+        };
+
+        // Function to render a specific category section
+        const renderCategorySection = (category, title, elementId, navLinkId) => {
+            const sectionElement = document.getElementById(elementId);
+            if (!sectionElement) return;
+
+            // Filter products based on category, including both 'Home+Office' and 'Kitchen' for Home & Kitchen section
+            const filteredProducts = mockProducts.filter(p => p.category === category || (title === 'Home & Office Essentials' && (p.category === 'Home+Office' || p.category === 'Kitchen')));
+            
+            if (filteredProducts.length === 0) {
+                sectionElement.innerHTML = ''; // Hide if no products
+                return;
+            }
+
+            const productCards = filteredProducts.map(createProductCard).join('');
+
+            // Attractive Category Banner/Title
+            sectionElement.innerHTML = `
+                <a id="${navLinkId}" class="block pt-16 -mt-16 invisible"></a>
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-8 border-b-4 border-blue-500 dark:border-blue-400 inline-block pb-1 mt-4">
+                    ${title}
+                </h2>
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-6">
+                    ${productCards}
+                </div>
+                <div class="text-center mt-8">
+                    <button class="px-6 py-2 text-md font-semibold text-blue-600 dark:text-white dark:bg-gray-800 border border-blue-600 rounded-full hover:bg-blue-50 dark:hover:bg-gray-700 transition duration-300 transform hover:scale-105">
+                        View All ${title}
+                    </button>
+                </div>
+            `;
+        };
+
+        // Initial setup and rendering on load
+        window.addEventListener('load', () => {
+            initializeTheme();
+            renderProducts(); // Renders Bestsellers
+
+            // Render new category sections
+            renderCategorySection('Electronics', 'Exclusive Electronics Deals', 'electronics-section', 'electronics-section-link');
+            renderCategorySection('Apparel', 'Fresh Fashion Finds', 'fashion-section', 'fashion-section-link');
+            renderCategorySection('Home+Office', 'Home & Office Essentials', 'home-kitchen-section', 'home-kitchen-section-link'); // Note: This now includes 'Kitchen' items via the filter function
+            renderCategorySection('Groceries', 'Daily Groceries & Staples', 'groceries-section', 'groceries-section-link');
+        });
+
+    </script>
+</body>
+</html>
